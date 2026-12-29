@@ -8,7 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.rememberLauncherForPermissionResult
+import androidx.activity.compose.rememberLauncherForPermissionResult
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.kimia.appstore.KimiaApplication

@@ -220,7 +220,7 @@ class DownloadRepository(context: Context) {
                 connection.setRequestProperty("User-Agent", "KIMIA-App-Store/1.0")
                 if (offset > 0) connection.setRequestProperty("Range", "bytes=$offset-")
                 val response = connection.responseCode
-                if (response == HttpURLConnection.HTTP_REQUESTED_RANGE_NOT_SATISFIABLE && offset == total && total > 0) {
+                if (response == 416 && offset == total && total > 0) {
                     finalizeDownload(item.copy(bytesSoFar = offset, totalBytes = total))
                     return
                 }
@@ -282,7 +282,7 @@ class DownloadRepository(context: Context) {
                 if (error is IOException && attempt < 1) {
                     attempt++
                     updateItem((_items.value.firstOrNull { it.id == id } ?: item).copy(retryCount = attempt))
-                    offset = File(partial).length()
+                    offset = partial.length()
                     bytes = offset
                     speed.start(offset)
                     kotlinx.coroutines.delay(800)

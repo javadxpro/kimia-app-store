@@ -3,8 +3,7 @@ package com.kimia.appstore.installed
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
-import android.os.storage.StorageManager
-import android.os.storage.StorageStatsManager
+import android.app.usage.StorageStatsManager
 import com.kimia.appstore.data.InstalledAppInfo
 import com.kimia.appstore.data.StorageInfo
 import kotlinx.coroutines.Dispatchers
