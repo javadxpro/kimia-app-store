@@ -83,7 +83,9 @@ class InstalledAppRepository(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return@runCatching null
         val statsManager = appContext.getSystemService(StorageStatsManager::class.java)
         val stats = statsManager?.queryStatsForPackage(packageName)
-        stats?.totalBytes
+        stats?.let {
+            it.codeBytes + it.dataBytes + it.cacheBytes + it.externalDataBytes + it.externalObbBytes
+        }
     }.getOrNull()
 
     /** Kept separate so registry package visibility can be updated without changing this repository. */

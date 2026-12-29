@@ -8,7 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.collectAsState
-import androidx.activity.compose.rememberLauncherForPermissionResult
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.kimia.appstore.KimiaApplication
@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
 
     @androidx.compose.runtime.Composable
     private fun PermissionRequest() {
-        val launcher = rememberLauncherForPermissionResult(ActivityResultContracts.RequestPermission()) { }
+        val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
         androidx.compose.runtime.LaunchedEffect(Unit) {
             if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED
