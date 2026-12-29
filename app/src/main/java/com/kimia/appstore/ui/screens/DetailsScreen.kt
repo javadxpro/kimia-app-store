@@ -70,6 +70,9 @@ fun DetailsScreen(appId: String, viewModel: StoreViewModel, onBack: () -> Unit) 
     val asset = entry.selectedAsset
     val versionDownloads = downloads.filter { it.appId == entry.app.id && it.version == release?.tag }
     val activeDownload = versionDownloads.firstOrNull { it.isActive }
+    val recoverableDownload = versionDownloads.firstOrNull {
+        it.status == DownloadStatus.PAUSED || it.status == DownloadStatus.FAILED || it.status == DownloadStatus.CANCELLED
+    }
     val downloaded = versionDownloads.firstOrNull { it.status == DownloadStatus.SUCCESSFUL }
     val isUpdate = installedApp != null && release != null && VersionComparator.isNewer(release.tag, installedApp.versionName)
 
@@ -167,6 +170,10 @@ fun DetailsScreen(appId: String, viewModel: StoreViewModel, onBack: () -> Unit) 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { viewModel.pauseDownload(activeDownload.id) }) { Text(stringResource(R.string.pause)) }
                         Button(onClick = { viewModel.cancelDownload(activeDownload.id) }) { Text(stringResource(R.string.cancel)) }
+                    }
+                } else if (recoverableDownload != null) {
+                    Button(onClick = { viewModel.resumeDownload(recoverableDownload.id) }) {
+                        Text(if (recoverableDownload.status == DownloadStatus.FAILED) stringResource(R.string.retry_download) else stringResource(R.string.resume))
                     }
                 } else if (downloaded != null) {
                     Button(onClick = {

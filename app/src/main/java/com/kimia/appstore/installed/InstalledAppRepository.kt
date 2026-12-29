@@ -64,12 +64,15 @@ class InstalledAppRepository(context: Context) {
     }.getOrNull()
 
     fun launch(packageName: String): Boolean = runCatching {
-        packageManager.getLaunchIntentForPackage(packageName)?.let { appContext.startActivity(it) } != null
+        packageManager.getLaunchIntentForPackage(packageName)
+            ?.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            ?.let { appContext.startActivity(it) } != null
     }.getOrDefault(false)
 
     fun openSettings(packageName: String): Boolean = runCatching {
         val intent = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
             .setData(android.net.Uri.parse("package:$packageName"))
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
         appContext.startActivity(intent)
         true
     }.getOrDefault(false)

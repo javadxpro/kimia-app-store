@@ -65,6 +65,7 @@ class DownloadRepository(context: Context) {
         check(duplicate == null) { "A download for this version is already active" }
         val directory = downloadDirectory(location)
         check(directory.exists() || directory.mkdirs()) { "Cannot create download directory" }
+        if (asset.size > 0 && directory.usableSpace < asset.size) throw IOException("Insufficient storage space")
         val safeName = sanitize("${app.id}-${asset.name}")
         val finalFile = File(directory, safeName)
         val existing = _items.value.firstOrNull { it.filePath == finalFile.absolutePath && it.status == DownloadStatus.SUCCESSFUL }
@@ -210,6 +211,9 @@ class DownloadRepository(context: Context) {
         var bytes = offset
         var total = item.totalBytes
         while (currentCoroutineContext().isActive && commands[id] == DownloadCommand.RUNNING) {
+            if (total > 0 && partial.parentFile.usableSpace < (total - offset).coerceAtLeast(0L)) {
+                throw IOException("Insufficient storage space")
+            }
             var connection: HttpURLConnection? = null
             try {
                 if (!URL(item.url).protocol.equals("https", ignoreCase = true)) throw IOException("HTTPS required")
@@ -221,6 +225,7 @@ class DownloadRepository(context: Context) {
                 connection.setRequestProperty("User-Agent", "KIMIA-App-Store/1.0")
                 if (offset > 0) connection.setRequestProperty("Range", "bytes=$offset-")
                 val response = connection.responseCode
+                if (!connection.url.protocol.equals("https", ignoreCase = true)) throw IOException("HTTPS redirect required")
                 if (response == 416 && offset == total && total > 0) {
                     finalizeDownload(item.copy(bytesSoFar = offset, totalBytes = total))
                     return

@@ -59,7 +59,7 @@ class ApkVerifier(context: Context) {
                 // Reading every entry verifies ZIP CRCs instead of trusting the filename.
                 zip.getInputStream(entry).use { input ->
                     val buffer = ByteArray(64 * 1024)
-                    while (input.read(buffer) >= 0) {
+                    while (input.read(buffer) != -1) {
                         // CRC is checked by ZipFile when the entry reaches EOF.
                     }
                 }
