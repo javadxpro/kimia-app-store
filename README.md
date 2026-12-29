@@ -125,11 +125,11 @@ The workflow uploads `kimia-app-store-debug` and `kimia-app-store-release` artif
 
 ### Verified delivery
 
-The checked-in APKs were produced by [CI run 52525094081](https://github.com/javadxpro/kimia-app-store/actions/runs/52525094081), which passed **34 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
+The checked-in APKs were produced by [CI run 52556342004](https://github.com/javadxpro/kimia-app-store/actions/runs/52556342004), which passed **38 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. The bundled catalog includes KIMIA Screen Recorder, TCP Voice, and the Blender for Android beta probe. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
 
 ```text
-app-debug.apk    SHA-256 012294ed1b6e0ad11b6172eff58a3d412ae96818f5d020c5b95f8db3a4b4f3ba
-app-release.apk  SHA-256 e52e40f405b9d3b158137a9904948862f44ebff3dcd80c68a6e98557f1d2d77c
+app-debug.apk    SHA-256 038970e72d48aab1d519ed0a3837a44e7a9939b1200495b345f05ba6f4117604
+app-release.apk  SHA-256 4b23960cd5a46ea8c87ace1b2509df53f2291f46d43a3a43ba7e8214b70b2aa3
 ```
 
 No Android device or emulator installation test was available in the build environment, so device runtime behavior is not claimed as validated.
