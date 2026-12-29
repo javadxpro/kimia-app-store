@@ -23,8 +23,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # The GitHub runner also provides an SDK; compilation remains the authoritative check.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
+        continue-on-error: true
         with:
           packages: |
             platform-tools
