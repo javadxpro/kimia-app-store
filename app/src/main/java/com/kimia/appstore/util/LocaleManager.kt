@@ -17,7 +17,7 @@ object LocaleManager {
         val locale = if (isPersian(language)) Locale.forLanguageTag("fa") else Locale.ENGLISH
         val configuration = context.resources.configuration
         configuration.setLocale(locale)
-        configuration.layoutDirection = if (isPersian(language)) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR
+        configuration.setLayoutDirection(if (isPersian(language)) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR)
         return context.createConfigurationContext(configuration)
     }
 }

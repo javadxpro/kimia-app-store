@@ -177,7 +177,7 @@ fun SettingsScreen(viewModel: StoreViewModel) {
 @Composable
 private fun SettingsCard(content: @Composable () -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Column(modifier = Modifier.padding(16.dp), content = content)
+        Column(modifier = Modifier.padding(16.dp)) { content() }
     }
 }
 

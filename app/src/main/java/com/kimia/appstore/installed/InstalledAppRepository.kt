@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.app.usage.StorageStatsManager
+import android.os.Process
+import android.os.storage.StorageManager
 import com.kimia.appstore.data.InstalledAppInfo
 import com.kimia.appstore.data.StorageInfo
 import kotlinx.coroutines.Dispatchers
@@ -82,7 +84,7 @@ class InstalledAppRepository(context: Context) {
     private fun readStorage(packageName: String): Long? = runCatching {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return@runCatching null
         val statsManager = appContext.getSystemService(StorageStatsManager::class.java)
-        val stats = statsManager?.queryStatsForPackage(null, packageName)
+        val stats = statsManager?.queryStatsForPackage(StorageManager.UUID_DEFAULT, packageName, Process.myUserHandle())
         stats?.let {
             it.appBytes + it.dataBytes + it.externalCacheBytes
         }
