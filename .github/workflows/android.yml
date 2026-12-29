@@ -52,7 +52,7 @@ jobs:
         if: failure()
         run: |
           if [ -f gradle-build.log ]; then
-            grep -E 'error:|FAILURE:|What went wrong|Execution failed|Could not|Exception|error TS|Unresolved' gradle-build.log | head -100 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '(^e: |error|Error|FAILURE:|What went wrong|Execution failed|Could not|Exception|Unresolved|Cannot|None of|expecting|Type mismatch|Too many|No value|Compilation)' gradle-build.log | head -150 | while IFS= read -r line; do echo "::error::$line"; done
           fi
 
       - name: Upload debug APK
