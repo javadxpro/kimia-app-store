@@ -30,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.kimia.appstore.R
@@ -49,7 +50,7 @@ fun DownloadsScreen(viewModel: StoreViewModel) {
         TopAppBar(
             title = { Text(stringResource(R.string.downloads)) },
             actions = {
-                IconButton(onClick = { viewModel.refreshInstalled() }) { Icon(com.kimia.appstore.ui.components.RefreshIcon, contentDescription = stringResource(R.string.refresh)) }
+                IconButton(onClick = { viewModel.refreshInstalled() }) { Icon(painterResource(R.drawable.ic_refresh), contentDescription = stringResource(R.string.refresh)) }
             },
         )
         LazyColumn(

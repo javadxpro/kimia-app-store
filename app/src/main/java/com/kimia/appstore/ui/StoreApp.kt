@@ -24,7 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -43,15 +43,19 @@ import com.kimia.appstore.ui.screens.InstalledScreen
 import com.kimia.appstore.ui.screens.SettingsScreen
 import com.kimia.appstore.ui.screens.UpdatesScreen
 
-private data class Destination(val route: String, val label: Int, val icon: ImageVector)
+private data class Destination(
+    val route: String,
+    val label: Int,
+    val icon: @Composable () -> Unit,
+)
 
 private val destinations = listOf(
-    Destination("home", R.string.home, Icons.Filled.Home),
-    Destination("applications", R.string.applications, com.kimia.appstore.ui.components.AppsIcon),
-    Destination("updates", R.string.updates, com.kimia.appstore.ui.components.RefreshIcon),
-    Destination("downloads", R.string.downloads, com.kimia.appstore.ui.components.DownloadIcon),
-    Destination("installed", R.string.installed, Icons.Filled.List),
-    Destination("settings", R.string.settings, Icons.Filled.Settings),
+    Destination("home", R.string.home, { Icon(Icons.Filled.Home, contentDescription = null) }),
+    Destination("applications", R.string.applications, { Icon(painterResource(R.drawable.ic_apps), contentDescription = null) }),
+    Destination("updates", R.string.updates, { Icon(painterResource(R.drawable.ic_refresh), contentDescription = null) }),
+    Destination("downloads", R.string.downloads, { Icon(painterResource(R.drawable.ic_download), contentDescription = null) }),
+    Destination("installed", R.string.installed, { Icon(Icons.Filled.List, contentDescription = null) }),
+    Destination("settings", R.string.settings, { Icon(Icons.Filled.Settings, contentDescription = null) }),
 )
 
 @Composable
@@ -91,7 +95,7 @@ fun StoreApp(viewModel: StoreViewModel) {
                         NavigationRailItem(
                             selected = navController.currentBackStackEntryAsState().value?.destination?.hierarchy?.any { it.route == destination.route } == true,
                             onClick = { navController.navigateTop(destination.route) },
-                            icon = { Icon(destination.icon, contentDescription = null) },
+                            icon = destination.icon,
                             label = { Text(stringResource(destination.label)) },
                         )
                     }
@@ -107,7 +111,7 @@ fun StoreApp(viewModel: StoreViewModel) {
                                 NavigationBarItem(
                                     selected = navController.currentBackStackEntryAsState().value?.destination?.hierarchy?.any { it.route == destination.route } == true,
                                     onClick = { navController.navigateTop(destination.route) },
-                                    icon = { Icon(destination.icon, contentDescription = null) },
+                                    icon = destination.icon,
                                     label = { Text(stringResource(destination.label), maxLines = 1) },
                                 )
                             }

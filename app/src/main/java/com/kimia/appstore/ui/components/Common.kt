@@ -26,9 +26,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.kimia.appstore.R
 import com.kimia.appstore.data.CatalogEntry
 import com.kimia.appstore.data.InstalledAppInfo
 import com.kimia.appstore.util.Formats
@@ -41,7 +43,7 @@ fun AppIcon(entry: CatalogEntry, size: Dp = 56.dp) {
         contentAlignment = Alignment.Center,
     ) {
         if (url.isNullOrBlank()) {
-            Icon(com.kimia.appstore.ui.components.AppsIcon, contentDescription = null, modifier = Modifier.size(size * 0.55f))
+            Icon(painterResource(R.drawable.ic_apps), contentDescription = null, modifier = Modifier.size(size * 0.55f))
         } else {
             AsyncImage(
                 model = url,
@@ -97,7 +99,7 @@ fun EmptyState(title: String, description: String? = null, modifier: Modifier = 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(com.kimia.appstore.ui.components.AppsIcon, contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(painterResource(R.drawable.ic_apps), contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(16.dp))
         Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         if (!description.isNullOrBlank()) {
