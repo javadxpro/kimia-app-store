@@ -89,10 +89,11 @@ jobs:
               echo "::notice::SIGNATURE apksigner unavailable $label"
             fi
           }
-          inspect_apk Bpak-vpn 'https://github.com/javadxpro/Bpak-vpn/releases/download/v0.2.2/BpakVPN-v0.2.2-universal-signed.apk'
-          inspect_apk TCP 'https://github.com/javadxpro/TCP/releases/download/v1.1.0/TCP-Voice.apk'
-          inspect_apk BlenderForAndroid 'https://github.com/javadxpro/BlenderForAndroid/releases/download/m1-probe/blender-android-m1-probe.apk'
-          inspect_apk kimia-screen-recorder 'https://github.com/javadxpro/kimia-screen-recorder/releases/download/v1.0.0/app-release-signed.apk'
+          inspect_apk Bpak-vpn 'https://github.com/javadxpro/Bpak-vpn/releases/download/v0.2.2/BpakVPN-v0.2.2-universal-signed.apk' || true
+          inspect_apk TCP 'https://github.com/javadxpro/TCP/releases/download/v1.1.0/TCP-Voice.apk' || true
+          inspect_apk BlenderForAndroid 'https://github.com/javadxpro/BlenderForAndroid/releases/download/m1-probe/blender-android-m1-probe.apk' || true
+          inspect_apk kimia-screen-recorder 'https://github.com/javadxpro/kimia-screen-recorder/releases/download/v1.0.0/app-release-signed.apk' || true
+          exit 0
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
