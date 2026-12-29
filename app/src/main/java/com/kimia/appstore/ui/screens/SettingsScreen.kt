@@ -43,7 +43,7 @@ import com.kimia.appstore.ui.StoreViewModel
 import com.kimia.appstore.ui.components.SectionTitle
 import com.kimia.appstore.util.Formats
 
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(viewModel: StoreViewModel) {
     val settings by viewModel.settings.collectAsState()

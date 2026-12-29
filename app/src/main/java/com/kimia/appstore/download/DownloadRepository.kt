@@ -16,6 +16,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
@@ -208,7 +209,7 @@ class DownloadRepository(context: Context) {
         var attempt = item.retryCount
         var bytes = offset
         var total = item.totalBytes
-        while (isActive && commands[id] == DownloadCommand.RUNNING) {
+        while (currentCoroutineContext().isActive && commands[id] == DownloadCommand.RUNNING) {
             var connection: HttpURLConnection? = null
             try {
                 if (!URL(item.url).protocol.equals("https", ignoreCase = true)) throw IOException("HTTPS required")
@@ -246,7 +247,7 @@ class DownloadRepository(context: Context) {
                     val input = connection.inputStream.buffered()
                     input.use {
                         val buffer = ByteArray(16 * 1024)
-                        while (isActive && commands[id] == DownloadCommand.RUNNING) {
+                        while (currentCoroutineContext().isActive && commands[id] == DownloadCommand.RUNNING) {
                             val read = input.read(buffer)
                             if (read < 0) break
                             if (read == 0) continue

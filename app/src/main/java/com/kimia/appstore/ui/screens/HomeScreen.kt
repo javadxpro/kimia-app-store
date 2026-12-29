@@ -34,7 +34,7 @@ import com.kimia.appstore.ui.components.AppCard
 import com.kimia.appstore.ui.components.EmptyState
 import com.kimia.appstore.ui.components.SectionTitle
 
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     viewModel: StoreViewModel,

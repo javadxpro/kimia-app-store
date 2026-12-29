@@ -49,7 +49,7 @@ import com.kimia.appstore.ui.components.EmptyState
 import com.kimia.appstore.ui.components.SectionTitle
 import com.kimia.appstore.util.Formats
 
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun DetailsScreen(appId: String, viewModel: StoreViewModel, onBack: () -> Unit) {
     val entries by viewModel.entries.collectAsState()

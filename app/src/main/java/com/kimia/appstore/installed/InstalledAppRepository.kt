@@ -82,7 +82,7 @@ class InstalledAppRepository(context: Context) {
     private fun readStorage(packageName: String): Long? = runCatching {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return@runCatching null
         val statsManager = appContext.getSystemService(StorageStatsManager::class.java)
-        val stats = statsManager?.queryStatsForPackage(packageName)
+        val stats = statsManager?.queryStatsForPackage(null, packageName)
         stats?.let {
             it.appBytes + it.dataBytes + it.externalCacheBytes
         }

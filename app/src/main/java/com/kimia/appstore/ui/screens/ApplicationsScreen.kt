@@ -45,7 +45,7 @@ import com.kimia.appstore.ui.StoreViewModel
 import com.kimia.appstore.ui.components.AppCard
 import com.kimia.appstore.ui.components.EmptyState
 
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun ApplicationsScreen(viewModel: StoreViewModel, onOpenApp: (String) -> Unit) {
     val entries by viewModel.entries.collectAsState()

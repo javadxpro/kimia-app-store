@@ -40,7 +40,7 @@ import com.kimia.appstore.ui.StoreViewModel
 import com.kimia.appstore.ui.components.EmptyState
 import com.kimia.appstore.util.Formats
 
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun DownloadsScreen(viewModel: StoreViewModel) {
     val downloads by viewModel.downloads.collectAsState()

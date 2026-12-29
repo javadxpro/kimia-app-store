@@ -32,7 +32,7 @@ import com.kimia.appstore.R
 import com.kimia.appstore.ui.StoreViewModel
 import com.kimia.appstore.ui.components.EmptyState
 
-@androidx.compose.material3.ExperimentalMaterial3Api
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun UpdatesScreen(viewModel: StoreViewModel, onOpenApp: (String) -> Unit) {
     val updates by viewModel.updates.collectAsState()
