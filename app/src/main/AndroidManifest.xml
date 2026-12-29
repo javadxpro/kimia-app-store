@@ -15,6 +15,7 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
         <package android:name="com.kimia.recorder" />
+        <package android:name="com.bpak.vpn" />
         <package android:name="com.javadxpro.tcp" />
         <package android:name="org.blender.android" />
     </queries>

@@ -125,7 +125,7 @@ The workflow uploads `kimia-app-store-debug` and `kimia-app-store-release` artif
 
 ### Verified delivery
 
-The checked-in APKs were produced by [CI run 52597146703](https://github.com/javadxpro/kimia-app-store/actions/runs/52597146703), which passed **38 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. The bundled catalog includes KIMIA Screen Recorder, TCP Voice, and the Blender for Android beta probe. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
+The checked-in APKs were produced by [CI run 52597146703](https://github.com/javadxpro/kimia-app-store/actions/runs/52597146703), which passed **38 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. The bundled catalog includes KIMIA Screen Recorder, Bpak VPN, TCP Voice, and the Blender for Android beta probe. Catalog inspection found that the current Bpak VPN v0.2.2 upstream APK did not pass `apksigner` verification; its download and installation remain subject to the app's verification checks and may require correction by the upstream project. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
 
 ```text
 app-debug.apk    SHA-256 b4a3addd6e6c4a8186ad280d07ee8b8d57e4fa26eabbdc506cc1c019c7036bc3

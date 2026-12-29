@@ -97,6 +97,7 @@ class InstalledAppRepository(context: Context) {
     private object CatalogPackageNames {
         val names: Set<String> = setOf(
             "com.kimia.recorder",
+            "com.bpak.vpn",
             "com.javadxpro.tcp",
             "org.blender.android",
         )

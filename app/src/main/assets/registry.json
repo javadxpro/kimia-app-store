@@ -20,6 +20,30 @@
       "channel": "STABLE"
     },
     {
+      "id": "bpak-vpn",
+      "name": "Bpak VPN",
+      "packageName": "com.bpak.vpn",
+      "repository": "javadxpro/Bpak-vpn",
+      "category": "Network",
+      "description": "Bpak VPN for Android, distributed as a universal APK.",
+      "features": [
+        "VPN",
+        "Universal APK"
+      ],
+      "iconUrl": "https://github.com/javadxpro.png",
+      "screenshots": [],
+      "featured": false,
+      "minAndroid": "6.0",
+      "supportedAbis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "assetName": "BpakVPN-v0.2.2-universal-signed.apk",
+      "channel": "STABLE"
+    },
+    {
       "id": "tcp-voice",
       "name": "TCP Voice",
       "packageName": "com.javadxpro.tcp",
