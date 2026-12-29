@@ -17,10 +17,6 @@
       "screenshots": [],
       "featured": true,
       "minAndroid": "10",
-      "supportedAbis": [
-        "arm64-v8a",
-        "x86_64"
-      ],
       "channel": "STABLE"
     }
   ]
