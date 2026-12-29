@@ -77,9 +77,9 @@ fun AppCard(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     when {
-                        installed != null && entry.release != null && installed.versionName != entry.release.tag -> "Installed ${installed.versionName} · Latest ${entry.release.tag}"
+                        installed != null && entry.release != null && installed.versionName != (entry.app.versionName ?: entry.release.tag) -> "Installed ${installed.versionName} · Latest ${entry.app.versionName ?: entry.release.tag}"
                         installed != null -> "Installed ${installed.versionName}"
-                        entry.release != null -> "Latest ${entry.release.tag} · ${Formats.bytes(entry.selectedAsset?.size ?: 0L)}"
+                        entry.release != null -> "Latest ${entry.app.versionName ?: entry.release.tag} · ${Formats.bytes(entry.selectedAsset?.size ?: 0L)}"
                         else -> entry.error ?: "Release unavailable"
                     },
                     style = MaterialTheme.typography.bodySmall,

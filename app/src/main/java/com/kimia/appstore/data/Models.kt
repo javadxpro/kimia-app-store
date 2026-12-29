@@ -25,6 +25,10 @@ data class RegistryApp(
     val channel: ReleaseChannel = ReleaseChannel.STABLE,
     val trustedSha256: String? = null,
     val trustedCertificateSha256: String? = null,
+    /** Exact release asset name when a repository contains multiple APK applications. */
+    val assetName: String? = null,
+    /** APK versionName when it differs from the GitHub release tag. */
+    val versionName: String? = null,
 ) {
     val repository: String get() = "$owner/$repo"
 }
@@ -78,7 +82,7 @@ data class UpdateInfo(
     val asset: ReleaseAsset,
     val previousVersion: String,
 ) {
-    val latestVersion: String get() = release.tag
+    val latestVersion: String get() = app.versionName ?: release.tag
 }
 
 data class UpdateRecord(

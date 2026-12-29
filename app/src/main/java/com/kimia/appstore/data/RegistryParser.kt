@@ -74,6 +74,11 @@ object RegistryParser {
         val channel = runCatching {
             ReleaseChannel.valueOf(item.optString("channel", "STABLE").uppercase(Locale.ROOT))
         }.getOrDefault(ReleaseChannel.STABLE)
+        val assetName = item.optString("assetName", null).orEmpty().trim().ifBlank { null }
+        if (assetName != null && (assetName.contains('/') || assetName.contains('\\') || !assetName.endsWith(".apk", ignoreCase = true))) {
+            throw RegistryException("assetName must be a standalone APK file name for $name")
+        }
+        val versionName = item.optString("versionName", null).orEmpty().trim().ifBlank { null }
         return RegistryApp(
             id = id,
             name = name,
@@ -91,6 +96,8 @@ object RegistryParser {
             channel = channel,
             trustedSha256 = trustedSha.ifBlank { null },
             trustedCertificateSha256 = trustedCertificate.ifBlank { null },
+            assetName = assetName,
+            versionName = versionName,
         )
     }
 

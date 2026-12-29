@@ -2,6 +2,7 @@ package com.kimia.appstore.github
 
 import com.kimia.appstore.data.ReleaseChannel
 import com.kimia.appstore.data.ReleaseAsset
+import com.kimia.appstore.data.RegistryApp
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -51,5 +52,22 @@ class GitHubReleaseParserTest {
     @Test
     fun noReleasesReturnsNull() {
         assertNull(GitHubReleaseParser.latest(emptyList(), ReleaseChannel.STABLE))
+    }
+
+    @Test
+    fun selectsNewestReleaseWithCompatibleApkAndExactAsset() {
+        val releases = GitHubReleaseParser.parseReleases("owner/repo", JSONArray()
+            .put(release("v2", assets = JSONArray().put(JSONObject()
+                .put("name", "notes.txt")
+                .put("browser_download_url", "https://example.com/notes.txt"))))
+            .put(release("v1", assets = JSONArray()
+                .put(JSONObject().put("name", "Other.apk").put("browser_download_url", "https://example.com/Other.apk"))
+                .put(JSONObject().put("name", "Wanted.apk").put("browser_download_url", "https://example.com/Wanted.apk")))))
+        val app = RegistryApp(
+            id = "wanted", name = "Wanted", packageName = "com.example.wanted",
+            owner = "owner", repo = "repo", category = "Tools", description = "",
+            assetName = "Wanted.apk",
+        )
+        assertEquals("v1", GitHubReleaseParser.latestWithCompatibleAsset(releases, app, listOf("arm64-v8a"))?.tag)
     }
 }

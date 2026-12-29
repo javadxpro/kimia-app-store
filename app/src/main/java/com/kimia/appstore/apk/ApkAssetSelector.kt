@@ -10,7 +10,9 @@ object ApkAssetSelector {
         assets: List<ReleaseAsset>,
         supportedAbis: List<String>,
         deviceAbis: List<String>,
+        assetName: String? = null,
     ): List<ReleaseAsset> = assets.filter { asset ->
+        if (assetName != null && asset.name != assetName) return@filter false
         val name = asset.name.lowercase(Locale.ROOT)
         if (!name.endsWith(".apk") || name.contains("split") || name.contains(".apks") || name.contains(".xapk")) {
             return@filter false
@@ -26,7 +28,8 @@ object ApkAssetSelector {
         assets: List<ReleaseAsset>,
         supportedAbis: List<String>,
         deviceAbis: List<String>,
-    ): ReleaseAsset? = compatibleAssets(assets, supportedAbis, deviceAbis).firstOrNull()
+        assetName: String? = null,
+    ): ReleaseAsset? = compatibleAssets(assets, supportedAbis, deviceAbis, assetName).firstOrNull()
 
     fun detectAbi(fileName: String): String? {
         val name = fileName.lowercase(Locale.ROOT)

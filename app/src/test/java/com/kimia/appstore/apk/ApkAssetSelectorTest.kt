@@ -31,4 +31,13 @@ class ApkAssetSelectorTest {
         assertEquals("x86_64", ApkAssetSelector.detectAbi("app-x86_64.apk"))
         assertNull(ApkAssetSelector.detectAbi("app-universal.apk"))
     }
+
+    @Test
+    fun exactAssetNameSelectsTheRequestedApplication() {
+        val assets = listOf(asset("JXP-Manager.apk"), asset("JXP-Benchmark.apk"))
+        assertEquals(
+            "JXP-Benchmark.apk",
+            ApkAssetSelector.selectBest(assets, emptyList(), listOf("arm64-v8a"), "JXP-Benchmark.apk")?.name,
+        )
+    }
 }

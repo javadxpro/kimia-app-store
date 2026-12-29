@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test-and-build:
@@ -62,103 +62,6 @@ jobs:
           print('::notice::JVM unit tests: {tests} tests, {failures} failures, {errors} errors, {skipped} skipped'.format(**totals))
           PY
 
-      # Temporary catalog metadata inspection; removed after registry update.
-      - name: Inspect Bpak-vpn APK
-        continue-on-error: true
-        run: |
-          set +e
-          file="/tmp/Bpak-vpn.apk"
-          echo "::notice::INSPECT Bpak-vpn"
-          if ! curl -L --fail --silent --show-error --connect-timeout 30 --max-time 180 'https://github.com/javadxpro/Bpak-vpn/releases/download/v0.2.2/BpakVPN-v0.2.2-universal-signed.apk' -o "$file"; then
-            echo "::notice::DOWNLOAD ERROR Bpak-vpn"
-            exit 0
-          fi
-          aapt_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name aapt 2>/dev/null | sort -V | tail -1)
-          signer_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -1)
-          if [ -n "$aapt_bin" ]; then
-            "$aapt_bin" dump badging "$file" 2>&1 | grep -E '^(package:|sdkVersion:|targetSdkVersion:|application-label:|launchable-activity:|native-code:|ERROR:)' | while IFS= read -r line; do echo "::notice::$line"; done
-          else
-            echo "::notice::AAPT unavailable Bpak-vpn"
-          fi
-          if [ -n "$signer_bin" ]; then
-            "$signer_bin" verify --verbose --print-certs "$file" 2>&1 | grep -Ei 'verifies|does not verify|certificate|signed|warning|error' | while IFS= read -r line; do echo "::notice::SIGNATURE $line"; done
-          else
-            echo "::notice::SIGNATURE apksigner unavailable Bpak-vpn"
-          fi
-          exit 0
-
-      - name: Inspect TCP APK
-        continue-on-error: true
-        run: |
-          set +e
-          file="/tmp/TCP.apk"
-          echo "::notice::INSPECT TCP"
-          if ! curl -L --fail --silent --show-error --connect-timeout 30 --max-time 180 'https://github.com/javadxpro/TCP/releases/download/v1.1.0/TCP-Voice.apk' -o "$file"; then
-            echo "::notice::DOWNLOAD ERROR TCP"
-            exit 0
-          fi
-          aapt_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name aapt 2>/dev/null | sort -V | tail -1)
-          signer_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -1)
-          if [ -n "$aapt_bin" ]; then
-            "$aapt_bin" dump badging "$file" 2>&1 | grep -E '^(package:|sdkVersion:|targetSdkVersion:|application-label:|launchable-activity:|native-code:|ERROR:)' | while IFS= read -r line; do echo "::notice::$line"; done
-          else
-            echo "::notice::AAPT unavailable TCP"
-          fi
-          if [ -n "$signer_bin" ]; then
-            "$signer_bin" verify --verbose --print-certs "$file" 2>&1 | grep -Ei 'verifies|does not verify|certificate|signed|warning|error' | while IFS= read -r line; do echo "::notice::SIGNATURE $line"; done
-          else
-            echo "::notice::SIGNATURE apksigner unavailable TCP"
-          fi
-          exit 0
-
-      - name: Inspect BlenderForAndroid APK
-        continue-on-error: true
-        run: |
-          set +e
-          file="/tmp/BlenderForAndroid.apk"
-          echo "::notice::INSPECT BlenderForAndroid"
-          if ! curl -L --fail --silent --show-error --connect-timeout 30 --max-time 180 'https://github.com/javadxpro/BlenderForAndroid/releases/download/m1-probe/blender-android-m1-probe.apk' -o "$file"; then
-            echo "::notice::DOWNLOAD ERROR BlenderForAndroid"
-            exit 0
-          fi
-          aapt_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name aapt 2>/dev/null | sort -V | tail -1)
-          signer_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -1)
-          if [ -n "$aapt_bin" ]; then
-            "$aapt_bin" dump badging "$file" 2>&1 | grep -E '^(package:|sdkVersion:|targetSdkVersion:|application-label:|launchable-activity:|native-code:|ERROR:)' | while IFS= read -r line; do echo "::notice::$line"; done
-          else
-            echo "::notice::AAPT unavailable BlenderForAndroid"
-          fi
-          if [ -n "$signer_bin" ]; then
-            "$signer_bin" verify --verbose --print-certs "$file" 2>&1 | grep -Ei 'verifies|does not verify|certificate|signed|warning|error' | while IFS= read -r line; do echo "::notice::SIGNATURE $line"; done
-          else
-            echo "::notice::SIGNATURE apksigner unavailable BlenderForAndroid"
-          fi
-          exit 0
-
-      - name: Inspect kimia-screen-recorder APK
-        continue-on-error: true
-        run: |
-          set +e
-          file="/tmp/kimia-screen-recorder.apk"
-          echo "::notice::INSPECT kimia-screen-recorder"
-          if ! curl -L --fail --silent --show-error --connect-timeout 30 --max-time 180 'https://github.com/javadxpro/kimia-screen-recorder/releases/download/v1.0.0/app-release-signed.apk' -o "$file"; then
-            echo "::notice::DOWNLOAD ERROR kimia-screen-recorder"
-            exit 0
-          fi
-          aapt_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name aapt 2>/dev/null | sort -V | tail -1)
-          signer_bin=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -1)
-          if [ -n "$aapt_bin" ]; then
-            "$aapt_bin" dump badging "$file" 2>&1 | grep -E '^(package:|sdkVersion:|targetSdkVersion:|application-label:|launchable-activity:|native-code:|ERROR:)' | while IFS= read -r line; do echo "::notice::$line"; done
-          else
-            echo "::notice::AAPT unavailable kimia-screen-recorder"
-          fi
-          if [ -n "$signer_bin" ]; then
-            "$signer_bin" verify --verbose --print-certs "$file" 2>&1 | grep -Ei 'verifies|does not verify|certificate|signed|warning|error' | while IFS= read -r line; do echo "::notice::SIGNATURE $line"; done
-          else
-            echo "::notice::SIGNATURE apksigner unavailable kimia-screen-recorder"
-          fi
-          exit 0
-
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -172,3 +75,17 @@ jobs:
           name: kimia-app-store-release
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      # Temporary workspace delivery; removed after the binaries are extracted.
+      - name: Publish APKs for workspace delivery
+        if: success() && github.event_name == 'push'
+        run: |
+          mkdir -p deliverables
+          cp app/build/outputs/apk/debug/app-debug.apk deliverables/app-debug.apk
+          release_apk=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
+          cp "$release_apk" deliverables/app-release.apk
+          git config user.name "KIMIA CI"
+          git config user.email "kimia-ci@localhost"
+          git add -f deliverables/app-debug.apk deliverables/app-release.apk
+          git commit -m "Deliver CI APK artifacts [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

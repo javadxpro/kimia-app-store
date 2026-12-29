@@ -13,7 +13,7 @@ object UpdateDetector {
             val installed = installedByPackage[app.packageName] ?: return@mapNotNull null
             val release = entry.release ?: return@mapNotNull null
             val asset = entry.selectedAsset ?: return@mapNotNull null
-            if (!VersionComparator.isNewer(release.tag, installed.versionName)) return@mapNotNull null
+            if (!VersionComparator.isNewer(app.versionName ?: release.tag, installed.versionName)) return@mapNotNull null
             UpdateInfo(app, installed, release, asset, installed.versionName)
         }.distinctBy { it.app.packageName to it.release.tag }
     }

@@ -53,12 +53,22 @@ object GitHubReleaseParser {
         .thenByDescending { it.tag })
 
     fun latest(releases: List<ReleaseInfo>, channel: ReleaseChannel): ReleaseInfo? =
+        orderedReleases(releases, channel).firstOrNull()
+
+    /** Selects the newest eligible release that actually has a compatible APK. */
+    fun latestWithCompatibleAsset(
+        releases: List<ReleaseInfo>,
+        app: RegistryApp,
+        deviceAbis: List<String>,
+    ): ReleaseInfo? = orderedReleases(releases, app.channel)
+        .firstOrNull { compatibleAsset(it, app, deviceAbis) != null }
+
+    private fun orderedReleases(releases: List<ReleaseInfo>, channel: ReleaseChannel) =
         releases.asSequence()
             .filter { !it.draft && (channel == ReleaseChannel.BETA || !it.prerelease) }
             .sortedWith(compareByDescending<ReleaseInfo> { it.publishedAt?.toEpochMilli() ?: 0L }
                 .thenByDescending { it.tag })
-            .firstOrNull()
 
     fun compatibleAsset(release: ReleaseInfo, app: RegistryApp, deviceAbis: List<String>) =
-        ApkAssetSelector.selectBest(release.assets, app.supportedAbis, deviceAbis)
+        ApkAssetSelector.selectBest(release.assets, app.supportedAbis, deviceAbis, app.assetName)
 }

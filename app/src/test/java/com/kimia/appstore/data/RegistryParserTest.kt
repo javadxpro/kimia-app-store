@@ -21,4 +21,11 @@ class RegistryParserTest {
     fun rejectsDuplicateIds() {
         RegistryParser.parse("""{"applications":[{"id":"same","name":"One","repository":"owner/one"},{"id":"same","name":"Two","repository":"owner/two"}]}""")
     }
+
+    @Test fun parsesExactAssetAndApkVersionMetadata() {
+        val app = RegistryParser.parse("""{"applications":[{"name":"Blender","repository":"owner/blender","minAndroid":"8.0","assetName":"blender.apk","versionName":"0.1-m1"}]}""").single()
+        assertEquals(26, app.minSdk)
+        assertEquals("blender.apk", app.assetName)
+        assertEquals("0.1-m1", app.versionName)
+    }
 }

@@ -74,7 +74,7 @@ fun DetailsScreen(appId: String, viewModel: StoreViewModel, onBack: () -> Unit) 
         it.status == DownloadStatus.PAUSED || it.status == DownloadStatus.FAILED || it.status == DownloadStatus.CANCELLED
     }
     val downloaded = versionDownloads.firstOrNull { it.status == DownloadStatus.SUCCESSFUL }
-    val isUpdate = installedApp != null && release != null && VersionComparator.isNewer(release.tag, installedApp.versionName)
+    val isUpdate = installedApp != null && release != null && VersionComparator.isNewer(entry.app.versionName ?: release.tag, installedApp.versionName)
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
@@ -138,7 +138,7 @@ fun DetailsScreen(appId: String, viewModel: StoreViewModel, onBack: () -> Unit) 
             }
             item {
                 SectionTitle(stringResource(R.string.release_notes))
-                InfoRow(stringResource(R.string.version), release?.tag ?: stringResource(R.string.unknown))
+                InfoRow(stringResource(R.string.version), entry.app.versionName ?: release?.tag ?: stringResource(R.string.unknown))
                 InfoRow(stringResource(R.string.release_date), Formats.date(release?.publishedAt))
                 InfoRow(stringResource(R.string.file_size), asset?.let { Formats.bytes(it.size) } ?: stringResource(R.string.unknown))
                 InfoRow(stringResource(R.string.supported_android), androidVersion(entry.app.minSdk))

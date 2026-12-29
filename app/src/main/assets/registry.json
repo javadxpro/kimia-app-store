@@ -18,6 +18,48 @@
       "featured": true,
       "minAndroid": "10",
       "channel": "STABLE"
+    },
+    {
+      "id": "tcp-voice",
+      "name": "TCP Voice",
+      "packageName": "com.javadxpro.tcp",
+      "repository": "javadxpro/TCP",
+      "category": "Communication",
+      "description": "Gaming voice and text chat with WebRTC audio, public rooms, and push-to-talk.",
+      "features": [
+        "Voice chat",
+        "Text chat",
+        "WebRTC",
+        "Push-to-talk"
+      ],
+      "iconUrl": "https://github.com/javadxpro.png",
+      "screenshots": [],
+      "featured": false,
+      "minAndroid": "6.0",
+      "assetName": "TCP-Voice.apk",
+      "channel": "STABLE"
+    },
+    {
+      "id": "blender-android",
+      "name": "Blender for Android",
+      "packageName": "org.blender.android",
+      "repository": "javadxpro/BlenderForAndroid",
+      "category": "Creative",
+      "description": "Blender for Android (ARM64), published as an M1 probe APK.",
+      "features": [
+        "Blender 3D",
+        "ARM64 Android"
+      ],
+      "iconUrl": "https://github.com/javadxpro.png",
+      "screenshots": [],
+      "featured": false,
+      "minAndroid": "8.0",
+      "supportedAbis": [
+        "arm64-v8a"
+      ],
+      "assetName": "blender-android-m1-probe.apk",
+      "versionName": "0.1-m1",
+      "channel": "BETA"
     }
   ]
 }

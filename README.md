@@ -83,12 +83,14 @@ Example entry:
   "minAndroid": "13",
   "supportedAbis": ["arm64-v8a", "x86_64"],
   "channel": "STABLE",
+  "assetName": "app-release-signed.apk",
+  "versionName": "1.0.0",
   "trustedSha256": "64 hexadecimal characters or omit",
   "trustedCertificateSha256": "64 hexadecimal characters or omit"
 }
 ```
 
-The repository must be public and have a non-draft release with an `.apk` asset. The app obtains the download URL from GitHub's `browser_download_url`; it does not contain temporary APK URLs. `STABLE` excludes prereleases, while `BETA` includes them. Split `.apks`, `.xapk`, and split APK assets are intentionally not selected.
+The repository must be public and have a non-draft release with an `.apk` asset. The app obtains the download URL from GitHub's `browser_download_url`; it does not contain temporary APK URLs. `STABLE` excludes prereleases, while `BETA` includes them. Split `.apks`, `.xapk`, and split APK assets are intentionally not selected. The catalog selects the newest eligible release that has a compatible APK, skipping newer releases that contain no usable APK. `assetName` optionally pins an exact APK file name when a repository contains multiple applications; `versionName` optionally records the APK's real version when it differs from the GitHub tag.
 
 For package visibility, Android 11+ may hide apps without a launcher intent. Add a `<package android:name="..." />` entry to the manifest `<queries>` section for each such registry package. The app does not request the broad `QUERY_ALL_PACKAGES` permission.
 

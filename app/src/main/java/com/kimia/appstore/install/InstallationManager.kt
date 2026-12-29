@@ -87,7 +87,7 @@ class InstallationManager(context: Context, private val preferences: AppPreferen
         val verification = apkVerifier.verify(
             file = apk,
             expectedPackage = app.packageName,
-            expectedVersion = release.tag,
+            expectedVersion = app.versionName ?: release.tag,
             trustedSha256 = app.trustedSha256,
             trustedCertificateSha256 = app.trustedCertificateSha256,
             installedCertificateSha256 = installed?.signerSha256,

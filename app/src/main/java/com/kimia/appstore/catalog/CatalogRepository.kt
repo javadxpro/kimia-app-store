@@ -3,6 +3,8 @@ package com.kimia.appstore.catalog
 import android.content.Context
 import android.os.Build
 import com.kimia.appstore.data.CatalogEntry
+import com.kimia.appstore.data.ReleaseChannel
+import com.kimia.appstore.data.ReleaseInfo
 import com.kimia.appstore.data.RegistryApp
 import com.kimia.appstore.github.GitHubApi
 import com.kimia.appstore.github.GitHubCache
@@ -70,13 +72,14 @@ class CatalogRepository(context: Context) {
         val cached = cache.get("releases_${app.repository}") ?: return CatalogEntry(app, error = "No cached release")
         return runCatching {
             val history = GitHubReleaseParser.parseReleases(app.repository, JSONArray(cached.body))
-            val release = GitHubReleaseParser.latest(history, app.channel)
+            val release = GitHubReleaseParser.latestWithCompatibleAsset(history, app, deviceAbis)
             CatalogEntry(
                 app = app,
                 release = release,
                 selectedAsset = release?.let { GitHubReleaseParser.compatibleAsset(it, app, deviceAbis) },
                 history = history,
                 fromCache = true,
+                error = if (release == null && hasEligibleRelease(history, app)) "No compatible APK asset" else null,
             )
         }.getOrDefault(CatalogEntry(app, fromCache = true, error = "Cached release is invalid"))
     }
@@ -92,20 +95,21 @@ class CatalogRepository(context: Context) {
 
     private suspend fun refreshEntry(app: RegistryApp, previous: CatalogEntry): CatalogEntry = try {
         val history = github.releaseHistory(app.repository)
-        val release = GitHubReleaseParser.latest(history, app.channel)
+        val release = GitHubReleaseParser.latestWithCompatibleAsset(history, app, deviceAbis)
         CatalogEntry(
             app = app,
             release = release,
             selectedAsset = release?.let { GitHubReleaseParser.compatibleAsset(it, app, deviceAbis) },
             history = history,
             fromCache = false,
-            error = if (release != null && release.assets.isNotEmpty() &&
-                GitHubReleaseParser.compatibleAsset(release, app, deviceAbis) == null
-            ) "No compatible APK asset" else null,
+            error = if (release == null && hasEligibleRelease(history, app)) "No compatible APK asset" else null,
         )
     } catch (error: Exception) {
         previous.copy(error = error.message ?: "Release unavailable", fromCache = true)
     }
+
+    private fun hasEligibleRelease(history: List<ReleaseInfo>, app: RegistryApp): Boolean =
+        history.any { !it.draft && (app.channel == ReleaseChannel.BETA || !it.prerelease) }
 
     private companion object {
         const val CACHE_FRESH_MS = 15 * 60 * 1000L

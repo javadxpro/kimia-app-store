@@ -21,4 +21,14 @@ class UpdateDetectorTest {
         assertEquals("1.1.0", updates.first().latestVersion)
         assertTrue(UpdateDetector.findUpdates(listOf(CatalogEntry(app, release.copy(tag = "1.0.0"), release.assets.first())), listOf(installed)).isEmpty())
     }
+
+    @Test fun usesApkVersionWhenReleaseTagIsNotAVersion() {
+        val probeApp = app.copy(versionName = "0.1-m1")
+        val probeRelease = release.copy(tag = "m1-probe")
+        val installedProbe = installed.copy(versionName = "0.1-m1")
+        assertTrue(UpdateDetector.findUpdates(
+            listOf(CatalogEntry(probeApp, probeRelease, probeRelease.assets.first())),
+            listOf(installedProbe),
+        ).isEmpty())
+    }
 }
