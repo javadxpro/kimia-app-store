@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "applications": [
+    {
+      "id": "kimia-screen-recorder",
+      "name": "KIMIA Screen Recorder",
+      "packageName": "com.kimia.screenrecorder",
+      "repository": "javadxpro/kimia-screen-recorder",
+      "category": "Tools",
+      "description": "A high-performance Android screen recorder with a custom Kotlin/C++ engine and optional Root support.",
+      "features": ["Screen recording", "Custom engine", "Optional Root support"],
+      "iconUrl": "https://github.com/javadxpro.png",
+      "screenshots": [],
+      "featured": true,
+      "minAndroid": "13",
+      "supportedAbis": ["arm64-v8a", "x86_64"],
+      "channel": "STABLE"
+    },
+    {
+      "id": "kimia-engine",
+      "name": "KIMIA Engine",
+      "packageName": "com.kimia.engine",
+      "repository": "javadxpro/KIMIA-ENGINE",
+      "category": "Developer tools",
+      "description": "KIMIA engine distributable through its public GitHub repository. Release assets are read directly from GitHub.",
+      "features": ["GitHub Releases", "APK distribution"],
+      "iconUrl": "https://github.com/javadxpro.png",
+      "screenshots": [],
+      "featured": false,
+      "minAndroid": "13",
+      "supportedAbis": [],
+      "channel": "STABLE"
+    }
+  ]
+}
