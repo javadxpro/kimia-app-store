@@ -67,12 +67,8 @@ class ApkVerifier(context: Context) {
         }
         if (!hasManifest || !hasCodeOrResources) return null
         val flags = PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
-        val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            packageManager.getPackageArchiveInfo(file.absolutePath, PackageManager.PackageArchiveInfoFlags.of(flags.toLong()))
-        } else {
-            @Suppress("DEPRECATION")
-            packageManager.getPackageArchiveInfo(file.absolutePath, flags)
-        } ?: return null
+        @Suppress("DEPRECATION")
+        val info = packageManager.getPackageArchiveInfo(file.absolutePath, flags) ?: return null
         val signingInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.signingInfo else null
         val certificates = signingInfo?.apkContentsSigners
             ?: signingInfo?.signingCertificateHistory

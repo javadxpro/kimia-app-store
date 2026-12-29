@@ -24,7 +24,7 @@ object DownloadNotifications {
         }
     }
 
-    fun notification(context: Context, item: DownloadItem): androidx.app.Notification {
+    fun notification(context: Context, item: DownloadItem): Notification {
         val active = item.isActive
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher)
@@ -52,7 +52,7 @@ object DownloadNotifications {
         }
     }
 
-    fun showService(context: Context): androidx.app.Notification = NotificationCompat.Builder(context, CHANNEL_ID)
+    fun showService(context: Context): Notification = NotificationCompat.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_launcher)
         .setContentTitle("KIMIA App Store")
         .setContentText("Preparing downloads")

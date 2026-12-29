@@ -11,7 +11,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermits
 import org.json.JSONArray
 import java.io.File
 
@@ -46,8 +45,11 @@ class CatalogRepository(context: Context) {
             val semaphore = Semaphore(2)
             cached.map { entry ->
                 async {
-                    semaphore.withPermits {
+                    semaphore.acquire()
+                    try {
                         refreshEntry(entry.app, entry)
+                    } finally {
+                        semaphore.release()
                     }
                 }
             }.awaitAll()
