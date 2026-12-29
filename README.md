@@ -125,11 +125,11 @@ The workflow uploads `kimia-app-store-debug` and `kimia-app-store-release` artif
 
 ### Verified delivery
 
-The checked-in APKs were produced by [CI run 52597146703](https://github.com/javadxpro/kimia-app-store/actions/runs/52597146703), which passed **38 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. The bundled catalog includes KIMIA Screen Recorder, Bpak VPN, TCP Voice, and the Blender for Android beta probe. Catalog inspection found that the current Bpak VPN v0.2.2 upstream APK did not pass `apksigner` verification; its download and installation remain subject to the app's verification checks and may require correction by the upstream project. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
+The checked-in APKs were produced by [CI run 52619784060](https://github.com/javadxpro/kimia-app-store/actions/runs/52619784060), which passed **38 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. The bundled catalog includes KIMIA Screen Recorder, Bpak VPN, TCP Voice, and the Blender for Android beta probe. Catalog inspection found that the current Bpak VPN v0.2.2 upstream APK did not pass `apksigner` verification; its download and installation remain subject to the app's verification checks and may require correction by the upstream project. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
 
 ```text
-app-debug.apk    SHA-256 b4a3addd6e6c4a8186ad280d07ee8b8d57e4fa26eabbdc506cc1c019c7036bc3
-app-release.apk  SHA-256 c44455520cd3d27bf3109a1ea3a9e302b1ab5b17aa49a38effa9a148c76a9b59
+app-debug.apk    SHA-256 bce11c51f87c86be833a3cc8a264817bda4a3895c752295040dfbaa022a4469f
+app-release.apk  SHA-256 b4e22f1236225bce2f5d1fee71e7dcf42754776e0f0070a8d5044558beb55dea
 ```
 
 No Android device or emulator installation test was available in the build environment, so device runtime behavior is not claimed as validated.
