@@ -65,6 +65,8 @@ jobs:
       # Temporary catalog metadata inspection; removed after registry update.
       - name: Inspect candidate APK metadata
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import glob
@@ -80,13 +82,22 @@ jobs:
           aapt = aapt_candidates[-1] if aapt_candidates else None
           signer = signer_candidates[-1] if signer_candidates else None
 
+          token = os.environ.get("GH_TOKEN", "")
+          api_headers = {"User-Agent": "KIMIA-catalog-inspection"}
+          if token:
+              api_headers["Authorization"] = "Bearer " + token
+
           def get_json(url):
-              request = urllib.request.Request(url, headers={"User-Agent": "KIMIA-catalog-inspection"})
+              request = urllib.request.Request(url, headers=api_headers)
               with urllib.request.urlopen(request, timeout=60) as response:
                   return json.load(response)
 
           for repo in repos:
-              releases = get_json("https://api.github.com/repos/javadxpro/%s/releases?per_page=100" % repo)
+              try:
+                  releases = get_json("https://api.github.com/repos/javadxpro/%s/releases?per_page=100" % repo)
+              except Exception as error:
+                  print("::notice::REPO ERROR %s: %s" % (repo, error))
+                  continue
               releases.sort(key=lambda item: item.get("published_at") or "", reverse=True)
               selected = next((item for item in releases if any(asset.get("name", "").lower().endswith(".apk") for asset in item.get("assets", []))), None)
               if selected is None:
@@ -104,9 +115,12 @@ jobs:
                           output.write(response.read())
                       if aapt:
                           result = subprocess.run([aapt, "dump", "badging", path], text=True, capture_output=True)
-                          for line in (result.stdout + result.stderr).splitlines():
+                          output_lines = (result.stdout + result.stderr).splitlines()
+                          for line in output_lines:
                               if line.startswith(("package:", "sdkVersion:", "targetSdkVersion:", "application-label:", "launchable-activity:", "native-code:")):
                                   print("::notice::%s" % line)
+                          if result.returncode != 0:
+                              print("::notice::AAPT ERROR %s: %s" % (name, " | ".join(output_lines)))
                       if signer:
                           result = subprocess.run([signer, "verify", "--print-certs", path], text=True, capture_output=True)
                           for line in (result.stdout + result.stderr).splitlines():
