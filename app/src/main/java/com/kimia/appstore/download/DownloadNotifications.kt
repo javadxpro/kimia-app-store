@@ -8,6 +8,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.kimia.appstore.R
+import com.kimia.appstore.data.DownloadItem
+import com.kimia.appstore.data.DownloadStatus
 
 object DownloadNotifications {
     const val CHANNEL_ID = "kimia_downloads"
