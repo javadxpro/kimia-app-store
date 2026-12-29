@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -76,7 +75,7 @@ fun ApplicationsScreen(viewModel: StoreViewModel, onOpenApp: (String) -> Unit) {
             title = { Text(stringResource(R.string.applications)) },
             actions = {
                 IconButton(onClick = { viewModel.loadCatalog(force = true) }) {
-                    Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.refresh))
+                    Icon(com.kimia.appstore.ui.components.RefreshIcon, contentDescription = stringResource(R.string.refresh))
                 }
             },
         )

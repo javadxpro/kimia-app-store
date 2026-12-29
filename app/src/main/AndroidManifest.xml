@@ -14,8 +14,7 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <package android:name="com.kimia.screenrecorder" />
-        <package android:name="com.kimia.engine" />
+        <package android:name="com.kimia.recorder" />
     </queries>
 
     <application

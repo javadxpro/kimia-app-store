@@ -61,6 +61,12 @@ class RegistryLoader(private val context: Context) {
         connection.instanceFollowRedirects = true
         connection.setRequestProperty("Accept", "application/json")
         connection.setRequestProperty("User-Agent", "KIMIA-App-Store/1.0")
+        val status = connection.responseCode
+        if (status !in 200..299) throw java.io.IOException("Registry returned HTTP $status")
+        if (!connection.url.protocol.equals("https", ignoreCase = true)) {
+            connection.disconnect()
+            throw java.io.IOException("Registry redirect must remain HTTPS")
+        }
         return connection.inputStream.bufferedReader().use { reader ->
             val builder = StringBuilder()
             val buffer = CharArray(8192)

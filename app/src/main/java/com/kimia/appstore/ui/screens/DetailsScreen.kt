@@ -209,6 +209,9 @@ private fun InfoRow(label: String, value: String) {
 }
 
 private fun androidVersion(api: Int): String = when (api) {
+    29 -> "Android 10+"
+    30 -> "Android 11+"
+    31, 32 -> "Android 12+"
     33 -> "Android 13+"
     34 -> "Android 14+"
     35 -> "Android 15+"

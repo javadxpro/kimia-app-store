@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,7 +53,7 @@ fun HomeScreen(
             title = { Text(stringResource(R.string.app_name)) },
             actions = {
                 IconButton(onClick = { viewModel.loadCatalog(force = true) }) {
-                    Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.refresh))
+                    Icon(com.kimia.appstore.ui.components.RefreshIcon, contentDescription = stringResource(R.string.refresh))
                 }
             },
         )

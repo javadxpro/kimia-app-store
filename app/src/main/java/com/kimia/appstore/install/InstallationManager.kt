@@ -45,14 +45,14 @@ class InstallationManager(context: Context, private val preferences: AppPreferen
                 Intent.ACTION_PACKAGE_ADDED, Intent.ACTION_PACKAGE_REPLACED -> {
                     pending[packageName]?.let { request ->
                         if (isInstalledVerified(packageName, request.expectedVersion, request.expectedCertificate)) {
-                            completePending(packageName, InstallResult(InstallStatus.SUCCESS, packageName))
+                            completePending(packageName, InstallResultPolicy.verified(packageName, true))
                         }
                     }
                 }
                 Intent.ACTION_PACKAGE_REMOVED -> {
                     if (intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return
                     pending[packageName]?.let {
-                        completePending(packageName, InstallResult(InstallStatus.FAILED, packageName, "Package was removed"))
+                        completePending(packageName, InstallResultPolicy.verified(packageName, false))
                     }
                     pendingUninstalls.remove(packageName)?.invoke(
                         InstallResult(InstallStatus.SUCCESS, packageName)
@@ -148,7 +148,7 @@ class InstallationManager(context: Context, private val preferences: AppPreferen
             callback = onResult,
         )
         scheduleTimeout(app.packageName)
-        onResult(InstallResult(InstallStatus.PENDING, app.packageName))
+        onResult(InstallResultPolicy.launched(app.packageName))
         try {
             appContext.startActivity(intent)
         } catch (error: Exception) {

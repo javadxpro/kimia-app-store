@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,7 +41,7 @@ fun UpdatesScreen(viewModel: StoreViewModel, onOpenApp: (String) -> Unit) {
             title = { Text(stringResource(R.string.updates)) },
             actions = {
                 IconButton(onClick = { viewModel.checkUpdates() }, enabled = !checking) {
-                    Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.check_updates))
+                    Icon(com.kimia.appstore.ui.components.RefreshIcon, contentDescription = stringResource(R.string.check_updates))
                 }
             },
         )

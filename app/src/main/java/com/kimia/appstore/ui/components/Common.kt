@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -42,7 +41,7 @@ fun AppIcon(entry: CatalogEntry, size: Dp = 56.dp) {
         contentAlignment = Alignment.Center,
     ) {
         if (url.isNullOrBlank()) {
-            Icon(Icons.Filled.Apps, contentDescription = null, modifier = Modifier.size(size * 0.55f))
+            Icon(com.kimia.appstore.ui.components.AppsIcon, contentDescription = null, modifier = Modifier.size(size * 0.55f))
         } else {
             AsyncImage(
                 model = url,
@@ -98,7 +97,7 @@ fun EmptyState(title: String, description: String? = null, modifier: Modifier = 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(Icons.Filled.Apps, contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(com.kimia.appstore.ui.components.AppsIcon, contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(16.dp))
         Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         if (!description.isNullOrBlank()) {

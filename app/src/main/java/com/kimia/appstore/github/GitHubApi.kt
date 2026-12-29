@@ -37,6 +37,10 @@ class HttpGitHubTransport : GitHubTransport {
         connection.setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
         headers.forEach(connection::setRequestProperty)
         val status = connection.responseCode
+        if (!connection.url.protocol.equals("https", ignoreCase = true)) {
+            connection.disconnect()
+            throw IOException("GitHub API redirect must remain HTTPS")
+        }
         val stream = if (status in 200..399) connection.inputStream else connection.errorStream
         val body = stream?.bufferedReader()?.use { reader ->
             val output = StringBuilder()

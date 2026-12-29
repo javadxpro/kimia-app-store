@@ -117,11 +117,21 @@ object RegistryParser {
     private fun parseAndroidVersion(value: String): Int {
         val match = Regex("(\\d+)(?:\\.(\\d+))?").find(value) ?: return 33
         val major = match.groupValues[1].toIntOrNull() ?: return 33
+        val minor = match.groupValues.getOrNull(2)?.toIntOrNull() ?: 0
         return when (major) {
-            in Int.MIN_VALUE..12 -> 33
+            4 -> 14
+            5 -> 21
+            6 -> 23
+            7 -> 24
+            8 -> 26
+            9 -> 28
+            10 -> 29
+            11 -> 30
+            12 -> if (minor == 1) 32 else 31
             13 -> 33
             14 -> 34
-            else -> 35
+            15 -> 35
+            else -> if (major in 1..3) major else 35
         }
     }
 

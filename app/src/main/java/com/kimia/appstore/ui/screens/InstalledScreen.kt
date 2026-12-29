@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -47,7 +46,7 @@ fun InstalledScreen(viewModel: StoreViewModel, onOpenApp: (String) -> Unit) {
         TopAppBar(
             title = { Text(stringResource(R.string.installed)) },
             actions = {
-                IconButton(onClick = { viewModel.refreshInstalled() }) { Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.refresh)) }
+                IconButton(onClick = { viewModel.refreshInstalled() }) { Icon(com.kimia.appstore.ui.components.RefreshIcon, contentDescription = stringResource(R.string.refresh)) }
             },
         )
         LazyColumn(

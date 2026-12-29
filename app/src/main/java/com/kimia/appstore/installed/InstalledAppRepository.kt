@@ -96,8 +96,7 @@ class InstalledAppRepository(context: Context) {
     /** Kept separate so registry package visibility can be updated without changing this repository. */
     private object CatalogPackageNames {
         val names: Set<String> = setOf(
-            "com.kimia.screenrecorder",
-            "com.kimia.engine",
+            "com.kimia.recorder",
         )
     }
 }

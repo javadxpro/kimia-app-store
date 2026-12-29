@@ -6,12 +6,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -50,9 +47,9 @@ private data class Destination(val route: String, val label: Int, val icon: Imag
 
 private val destinations = listOf(
     Destination("home", R.string.home, Icons.Filled.Home),
-    Destination("applications", R.string.applications, Icons.Filled.Apps),
-    Destination("updates", R.string.updates, Icons.Filled.SystemUpdate),
-    Destination("downloads", R.string.downloads, Icons.Filled.Download),
+    Destination("applications", R.string.applications, com.kimia.appstore.ui.components.AppsIcon),
+    Destination("updates", R.string.updates, com.kimia.appstore.ui.components.RefreshIcon),
+    Destination("downloads", R.string.downloads, com.kimia.appstore.ui.components.DownloadIcon),
     Destination("installed", R.string.installed, Icons.Filled.List),
     Destination("settings", R.string.settings, Icons.Filled.Settings),
 )
