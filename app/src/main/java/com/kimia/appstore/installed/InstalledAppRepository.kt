@@ -84,7 +84,7 @@ class InstalledAppRepository(context: Context) {
         val statsManager = appContext.getSystemService(StorageStatsManager::class.java)
         val stats = statsManager?.queryStatsForPackage(packageName)
         stats?.let {
-            it.codeBytes + it.dataBytes + it.cacheBytes + it.externalDataBytes + it.externalObbBytes
+            it.appBytes + it.dataBytes + it.externalCacheBytes
         }
     }.getOrNull()
 
