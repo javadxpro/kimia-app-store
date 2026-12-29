@@ -47,7 +47,8 @@ fun HomeScreen(
     val error by viewModel.error.collectAsState()
     val installedByPackage = installed.associateBy { it.packageName }
     val featured = entries.filter { it.app.featured && it.release != null }
-    val recent = entries.filter { it.release != null }.sortedByDescending { it.release?.publishedAt?.toEpochMilli() ?: 0L }
+    // Keep registry entries visible even when their release request is offline or rate-limited.
+    val recent = entries.sortedByDescending { it.release?.publishedAt?.toEpochMilli() ?: 0L }
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(

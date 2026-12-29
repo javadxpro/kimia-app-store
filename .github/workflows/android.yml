@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test-and-build:
@@ -75,3 +75,17 @@ jobs:
           name: kimia-app-store-release
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      # Temporary workspace delivery; removed after the binaries are extracted.
+      - name: Publish APKs for workspace delivery
+        if: success() && github.event_name == 'push'
+        run: |
+          mkdir -p deliverables
+          cp app/build/outputs/apk/debug/app-debug.apk deliverables/app-debug.apk
+          release_apk=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
+          cp "$release_apk" deliverables/app-release.apk
+          git config user.name "KIMIA CI"
+          git config user.email "kimia-ci@localhost"
+          git add -f deliverables/app-debug.apk deliverables/app-release.apk
+          git commit -m "Deliver CI APK artifacts [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
