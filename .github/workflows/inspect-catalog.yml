@@ -1,0 +1,22 @@
+name: Inspect catalog metadata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: build-tools;35.0.0
+      - name: Read public release package metadata
+        run: |
+          curl -L --fail --silent --show-error 'https://github.com/javadxpro/kimia-screen-recorder/releases/download/v1.0.0/app-release-signed.apk' -o /tmp/kimia-screen-recorder.apk
+          aapt_bin=$(find "${ANDROID_HOME}/build-tools" -type f -name aapt | sort -V | tail -1)
+          "$aapt_bin" dump badging /tmp/kimia-screen-recorder.apk | head -12 | while IFS= read -r line; do echo "::notice::$line"; done
