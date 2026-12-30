@@ -125,11 +125,11 @@ The workflow uploads `kimia-app-store-debug` and `kimia-app-store-release` artif
 
 ### Verified delivery
 
-The checked-in APKs were produced by [CI run 52619784060](https://github.com/javadxpro/kimia-app-store/actions/runs/52619784060), which passed **38 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. The bundled catalog includes KIMIA Screen Recorder, Bpak VPN, TCP Voice, and the Blender for Android beta probe. Catalog inspection found that the current Bpak VPN v0.2.2 upstream APK did not pass `apksigner` verification; its download and installation remain subject to the app's verification checks and may require correction by the upstream project. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
+The checked-in APKs were produced by [CI run 52700275396](https://github.com/javadxpro/kimia-app-store/actions/runs/52700275396), which passed **38 JVM tests** (0 failures, 0 errors, 0 skipped), `lintDebug`, `assembleDebug`, and `assembleRelease`. The bundled catalog includes KIMIA Screen Recorder, Bpak VPN, TCP Voice, and the Blender for Android beta probe. Catalog inspection verified Bpak VPN v0.2.3: its SHA-256 matches `SHA256SUMS.txt`, `apksigner` reports `Verifies`, and the APK is package `com.bpak.vpn` version `0.2.3` with minimum API 23. The upstream release notes state that VPN traffic has not been integration-tested on a physical Android device. Binary inspection confirmed minimum API 33, target API 35, and APK Signature Scheme v2 signing for the debug build. The release APK is unsigned because no release key was configured.
 
 ```text
-app-debug.apk    SHA-256 bce11c51f87c86be833a3cc8a264817bda4a3895c752295040dfbaa022a4469f
-app-release.apk  SHA-256 b4e22f1236225bce2f5d1fee71e7dcf42754776e0f0070a8d5044558beb55dea
+app-debug.apk    SHA-256 82db1013f4566d21a14c64cec6a6106fc0ba181eab0c97765b4e68e82ac3885c
+app-release.apk  SHA-256 910baa470fd157299b6a40062d0b4897a76f03f9caf6eca210d159600206fd23
 ```
 
 No Android device or emulator installation test was available in the build environment, so device runtime behavior is not claimed as validated.
