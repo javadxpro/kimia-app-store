@@ -54,6 +54,19 @@ export KIMIA_RELEASE_KEY_PASSWORD="..."
 
 When `KIMIA_RELEASE_KEYSTORE_PATH` is absent, Gradle deliberately produces an unsigned release APK instead of silently using a debug or embedded production key.
 
+### GitHub Actions signing secrets
+
+To sign the release APK in CI, add these repository secrets under **Settings → Secrets and variables → Actions**:
+
+```text
+KIMIA_RELEASE_KEYSTORE_BASE64   # base64-encoded JKS; not the raw binary
+KIMIA_RELEASE_KEYSTORE_PASSWORD
+KIMIA_RELEASE_KEY_ALIAS
+KIMIA_RELEASE_KEY_PASSWORD
+```
+
+The workflow decodes the keystore to a temporary file on the runner, uses it only for `assembleRelease`, and deletes it afterward. If `KIMIA_RELEASE_KEYSTORE_BASE64` is absent, CI deliberately produces an unsigned release. If it is present, all four secrets are required. Do not commit these values or paste them into chat; after adding them, rerun **Android CI**.
+
 ### Install on a device
 
 ```bash

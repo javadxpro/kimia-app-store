@@ -36,10 +36,42 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Prepare release signing from secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KIMIA_RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KIMIA_RELEASE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KIMIA_RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KIMIA_RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No release keystore secret configured; producing an unsigned release."
+            exit 0
+          fi
+          if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Incomplete release signing secrets. Set all four KIMIA_RELEASE_* secrets."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > /tmp/kimia-release.jks
+          chmod 600 /tmp/kimia-release.jks
+          echo "Release keystore prepared for this build."
+
       - name: Run unit tests, lint, and build APKs
+        env:
+          KIMIA_RELEASE_KEYSTORE_PASSWORD: ${{ secrets.KIMIA_RELEASE_KEYSTORE_PASSWORD }}
+          KIMIA_RELEASE_KEY_ALIAS: ${{ secrets.KIMIA_RELEASE_KEY_ALIAS }}
+          KIMIA_RELEASE_KEY_PASSWORD: ${{ secrets.KIMIA_RELEASE_KEY_PASSWORD }}
         run: |
           set -o pipefail
+          if [ -f /tmp/kimia-release.jks ]; then
+            export KIMIA_RELEASE_KEYSTORE_PATH=/tmp/kimia-release.jks
+          else
+            unset KIMIA_RELEASE_KEYSTORE_PATH
+          fi
           ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleRelease 2>&1 | tee gradle-build.log
+
+      - name: Remove temporary release keystore
+        if: always()
+        run: rm -f /tmp/kimia-release.jks
 
       - name: Report compiler diagnostics
         if: failure()
